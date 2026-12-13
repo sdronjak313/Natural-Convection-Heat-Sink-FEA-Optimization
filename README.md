@@ -4,7 +4,7 @@ Design of an extruded aluminium heat sink (EN AW-6060 T6) for two power modules 
 
 **Result:** a 1.327 kg profile (base 4 mm, 9 fins, 47 mm fin height) with a peak module temperature of **79.27 °C** against an 80 °C limit, fastened with one round and five slotted holes so that thermal expansion does not overload the bolts.
 
-> The full report (PDF) is in [`docs/report.pdf`](docs/report.pdf).
+> The full report (PDF) is in the [`PDF/`](PDF/) folder.
 
 ---
 
@@ -80,13 +80,13 @@ h_BR = Nu_s · k_a / s     = 5.22 W/(m²K)     →  Q ≈ 9.03 W
 The V5 model was built in Ansys as an extruded profile with a fixed temperature on the base underside and convection on all other surfaces. The run was repeated for three values of h: Churchill-Chu, Bar-Cohen-Rohsenow, and the value back-calculated from the experiment.
 
 <p align="center">
-  <img src="images/mesh_v5_3mm.png" width="48%" alt="V5 mesh, 3 mm elements">
-  <img src="images/temperature_v5.png" width="48%" alt="V5 temperature field">
+  <img src="photo/mesh_v5_3mm.png" width="48%" alt="V5 mesh, 3 mm elements">
+  <img src="photo/temperature_v5.png" width="48%" alt="V5 temperature field">
 </p>
 <p align="center"><em>V5 heat sink: (left) 3 mm hexahedral mesh, (right) temperature field for h<sub>BR</sub>. The entire heat sink spans only 0.25 K, so the fins are practically isothermal.</em></p>
 
 <p align="center">
-  <img src="images/probe_reaction.png" width="60%" alt="Reaction probe on V5">
+  <img src="photo/probe_reaction.png" width="60%" alt="Reaction probe on V5">
 </p>
 <p align="center"><em>Heat flow through the base read with a Reaction Probe.</em></p>
 
@@ -119,7 +119,7 @@ A 100 × 100 × 5 mm aluminium plate is heated uniformly by ΔT = 50 K.
 Ansys gives 120.15 MPa for the constrained plate (deviation 0.04 %) and zero stress for the free plate.
 
 <p align="center">
-  <img src="images/vonmises_plate.png" width="45%" alt="Von Mises stress in constrained plate">
+  <img src="photo/vonmises_plate.png" width="45%" alt="Von Mises stress in constrained plate">
 </p>
 <p align="center"><em>Equivalent stress in the constrained plate: uniform 120.15 MPa.</em></p>
 
@@ -172,7 +172,7 @@ T_b  = T_a + P_d / [h·(A_b + η_f·A_f)] = 66.8 °C,   mass = 1.65 kg
 The iteration was repeated for N = 6…16 and H<sub>f</sub> = 30, 45, 60 mm.
 
 <p align="center">
-  <img src="images/base_temperature_vs_N.png" width="75%" alt="Base temperature vs number of fins">
+  <img src="photo/base_temperature_vs_N.png" width="75%" alt="Base temperature vs number of fins">
 </p>
 <p align="center"><em>Mean base temperature vs. number of fins for three fin heights (t<sub>b</sub> = 4 mm, W = 150 mm, L = 340 mm, T<sub>a</sub> = 35 °C).</em></p>
 
@@ -222,7 +222,7 @@ On the cabinet side of the base:
 Imprinting only splits faces: supports act on the washer rings, heat flux on the footprints, and temperature and flatness are read on the footprints.
 
 <p align="center">
-  <img src="images/geometry.png" width="35%" alt="Final heat sink geometry">
+  <img src="photo/geometry.png" width="35%" alt="Final heat sink geometry">
 </p>
 <p align="center"><em>Final geometry (t<sub>b</sub> = 4 mm, H<sub>f</sub> = 47 mm, total height 51 mm, N = 9).</em></p>
 
@@ -241,13 +241,13 @@ The temperature field is imported as *Imported Body Temperature* into Static Str
 - **Option B (1 round + 5 slotted):** Fixed Support on the round hole ring; on the other five, a Displacement in a local coordinate system whose x-axis points toward the round hole (the slot direction): u<sub>x</sub> free, u<sub>y</sub> = 0, u<sub>z</sub> = 0.
 
 <p align="center">
-  <img src="images/fixed_support_front.png" width="48%" alt="Fixed supports (option A)">
-  <img src="images/coordinate_systems_displacement.png" width="48%" alt="Local coordinate systems for slotted holes (option B)">
+  <img src="photo/fixed_support_front.png" width="48%" alt="Fixed supports (option A)">
+  <img src="photo/coordinate_systems_displacement.png" width="48%" alt="Local coordinate systems for slotted holes (option B)">
 </p>
 <p align="center"><em>Supports seen from the cabinet side. Left: all six rings fixed (A). Right: one fixed ring plus five slot-aligned displacement supports (B).</em></p>
 
 <p align="center">
-  <img src="images/mesh_ring.png" width="40%" alt="Mesh refinement around washer ring">
+  <img src="photo/mesh_ring.png" width="40%" alt="Mesh refinement around washer ring">
 </p>
 <p align="center"><em>Locally refined mesh around a washer ring, where the stress gradient is highest.</em></p>
 
@@ -283,12 +283,12 @@ Starting from the hand-calculated geometry (R1, R2), each variant was checked wi
 R1 and R2 are the same heat sink with the same temperature field. With all-round holes (A), stress and bolt force exceed their limits several times over and flatness is close to its limit. With slotted holes (B), stress is raised only around the single round hole, and stress, force and flatness all drop by more than an order of magnitude (note the different color scales). The hand estimate from section 4.4 (169 MPa, 34 kN) predicted the right order of magnitude; Ansys gives larger values because the base also expands in the second direction.
 
 <p align="center">
-  <img src="images/von_mises_a.png" width="48%" alt="Von Mises stress, option A">
-  <img src="images/von_mises_b.png" width="48%" alt="Von Mises stress, option B">
+  <img src="photo/von_mises_a.png" width="48%" alt="Von Mises stress, option A">
+  <img src="photo/von_mises_b.png" width="48%" alt="Von Mises stress, option B">
 </p>
 <p align="center">
-  <img src="images/displacement_z_a.png" width="48%" alt="Out-of-plane displacement, option A">
-  <img src="images/displacement_z_b.png" width="48%" alt="Out-of-plane displacement, option B">
+  <img src="photo/displacement_z_a.png" width="48%" alt="Out-of-plane displacement, option A">
+  <img src="photo/displacement_z_b.png" width="48%" alt="Out-of-plane displacement, option B">
 </p>
 <p align="center"><em>Top: equivalent stress for option A (left) and B (right). Bottom: out-of-plane displacement u<sub>z</sub> of the base inner face. Peak values at ring edges are singularities and are not used for assessment.</em></p>
 
@@ -315,8 +315,8 @@ Temperature is mesh independent (0.023 K, about 0.03 %, between coarsest and fin
 The edge value of about 210 MPa exceeds the 140 MPa yield strength, but this is an artifact of the idealized rigid edge support, not a real stress. In reality the material would yield locally and redistribute the load.
 
 <p align="center">
-  <img src="images/stress_ring.png" width="40%" alt="Stress around washer ring">
-  <img src="images/yield_curve.png" width="55%" alt="Stress-strain diagram">
+  <img src="photo/stress_ring.png" width="40%" alt="Stress around washer ring">
+  <img src="photo/yield_curve.png" width="55%" alt="Stress-strain diagram">
 </p>
 <p align="center"><em>Left: stress around the round-hole ring on the fine mesh, with the maximum at the support edge (singularity). Right: stress-strain diagram of EN AW-6060 T6 with the 140 MPa yield limit.</em></p>
 
@@ -337,7 +337,7 @@ Final design: t<sub>b</sub> = 4 mm, H<sub>f</sub> = 47 mm (51 mm total profile h
 **REQ1 governs**, with only 0.73 K of margin. This is considered sufficient because the remaining uncertainty is covered twice over: the correlation under-predicts heat flow by about 2 % (validation on V5), and radiation, which would lower the temperature considerably, is neglected.
 
 <p align="center">
-  <img src="images/temperature_final.png" width="40%" alt="Temperature field of the final design">
+  <img src="photo/temperature_final.png" width="40%" alt="Temperature field of the final design">
 </p>
 <p align="center"><em>Final design temperature field: the hottest region is under the module footprints (79.27 °C); the base edges are much cooler.</em></p>
 
@@ -362,12 +362,12 @@ That would lower the base temperature by roughly ten kelvin. The baseline withou
 
 ### 8.1 Drawing
 
-The workshop drawing of the final variant (SolidWorks) shows overall size 150 × 340 mm, the fin cross-section (Detail A: t<sub>f</sub> = 2 mm, t<sub>b</sub> = 4 mm, H<sub>f</sub> = 47 mm), the bolt hole pattern (Detail B: axes 10.25 mm from the edge, at y = 15, 170, 325 mm), one Ø6.6 round hole and five 6.6 × 9 mm slots (R3.3) pointing toward it, and the two 50 × 60 mm module footprints.
+The workshop drawing of the final variant (source files in [`SolidWorks/`](SolidWorks/), PDF in [`PDF/`](PDF/)) shows overall size 150 × 340 mm, the fin cross-section (Detail A: t<sub>f</sub> = 2 mm, t<sub>b</sub> = 4 mm, H<sub>f</sub> = 47 mm), the bolt hole pattern (Detail B: axes 10.25 mm from the edge, at y = 15, 170, 325 mm), one Ø6.6 round hole and five 6.6 × 9 mm slots (R3.3) pointing toward it, and the two 50 × 60 mm module footprints.
 
 Notes: EN AW-6060 T6, mass 1.327 kg, general tolerances ISO 2768-m, footprint flatness 0.05 mm (ISO 1101), Ra ≤ 1.6 µm. Fasteners: ISO 4762 M6 8.8 with Ø12 mm washers.
 
 <p align="center">
-  <img src="images/heatsink_drawing.png" width="70%" alt="Workshop drawing">
+  <img src="photo/heatsink_drawing.png" width="70%" alt="Workshop drawing">
 </p>
 <p align="center"><em>Workshop drawing of the final heat sink (variant R6).</em></p>
 
@@ -391,17 +391,25 @@ Notes: EN AW-6060 T6, mass 1.327 kg, general tolerances ISO 2768-m, footprint fl
 
 ## 9. Repository contents and references
 
+| Folder | Contents |
+|---|---|
+| [`PDF/`](PDF/) | Full report and workshop drawing (PDF) |
+| [`Ansys/`](Ansys/) | Ansys Workbench project: V5 validation, stress verification, fastening variants A/B, mesh convergence, radiation study |
+| [`MatLab/`](MatLab/) | Iterative calculation of h and T<sub>b</sub>(N, H<sub>f</sub>) |
+| [`SolidWorks/`](SolidWorks/) | CAD model and workshop drawing of the final heat sink |
+| [`Exel Tables/`](Exel%20Tables/) | Tabulated results and design-variant data |
+| [`photo/`](photo/) | Figures used in this README |
+
 ```
 .
 ├── README.md
-├── docs/
-│   └── report.pdf              # full report
-├── images/                     # figures used in this README
-├── matlab/                     # iterative h and T_b(N, H_f) calculation
-├── ansys/                      # Workbench archive (.wbpz): V5 validation,
-│                               #   stress verification, variants A/B,
-│                               #   mesh convergence, radiation study
-└── drawing/                    # workshop drawing (PDF)
+├── LICENSE
+├── Ansys/
+├── Exel Tables/
+├── MatLab/
+├── PDF/
+├── SolidWorks/
+└── photo/
 ```
 
 ### References
